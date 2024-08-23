@@ -1,0 +1,116 @@
+import pygame
+import random
+import time
+import json
+from Aufzug import Aufzug
+from Person1 import Person
+
+# Load configuration from config.json
+with open('config.json', 'r') as config_file:
+    config = json.load(config_file)
+
+runtime = config['runtime']
+
+class Gebaeude:
+    def __init__(self, anzahl_aufzug, stw):
+        self.anzahl_aufzug = anzahl_aufzug
+        self.stw = stw
+        self.width = 100 * self.anzahl_aufzug + 200
+        self.height = 100 * self.stw
+        self.aufzuge = []
+        self.persons = []
+        self.person_count = 0
+        self.carried = 0
+        self.walked = 0
+        self.total_wtime = 0
+
+    # Add elevators to the building
+    def add_ele(self):
+        for i in range(self.anzahl_aufzug):
+            self.aufzuge.append(Aufzug())
+
+    # Add people to the building
+    def add_per(self):
+        self.persons.append(Person(self.stw))
+
+    # Assign people to elevators based on their starting floor
+    def assign_people_to_elevators(self):
+        for person in self.persons:
+            if not person.riding:
+                for aufzug in self.aufzuge:
+                    if aufzug.ak_stw == person.ak_stw and aufzug.has_space():
+                        aufzug.add_person(person)
+                        aufzug.add_stop(person)
+                        self.carried += 1
+                        break
+
+    #Draw function
+    def draw(self):
+        size = self.width, self.height
+        screen = pygame.display.set_mode(size)
+        clock = pygame.time.Clock()
+
+        # Set the runtime duration (in seconds)
+        simulation_duration = runtime
+        start_time = time.time()
+
+        #Main loop
+        running = True
+        while running:
+            current_time = time.time()
+            elapsed_time = current_time - start_time
+
+            if elapsed_time >= simulation_duration:
+                running = False  # Stop the simulation after the set duration
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    running = False
+
+            # Update the state of the elevators
+            for aufzug in self.aufzuge:
+                aufzug.run()  # Update the elevator's position
+            self.assign_people_to_elevators()  # Assign people to elevators as they move
+
+            screen.fill((255, 255, 255))
+
+            #Draw the building layout
+            pygame.draw.line(screen, (0, 255, 0), (100 * self.anzahl_aufzug, 0), (100 * self.anzahl_aufzug, 100 * self.stw), 2)
+            for i in range(self.stw):
+                pygame.draw.line(screen, (0, 0, 255), (0, i * 100), (100 * self.anzahl_aufzug + 400, i * 100))
+            for i in range(self.anzahl_aufzug):
+                pygame.draw.line(screen, (0, 0, 255), (i * 100, 0), (i * 100, 100 * self.stw))
+
+            # Draw the elevators and people
+            for i, aufzug in enumerate(self.aufzuge):
+                if aufzug.size == 'small':
+                    pygame.draw.rect(screen, (150, 150, 150), (20 + 100 * i, (aufzug.ak_stw) * 100 + 20, 60, 80))
+                elif aufzug.size == 'big':
+                    pygame.draw.rect(screen, (150, 150, 150), (10 + 100 * i, (aufzug.ak_stw) * 100 + 20, 80, 80))
+
+                for person in aufzug.persons:
+                    pygame.draw.ellipse(screen, person.color, (30 + 100 * i, (aufzug.ak_stw) * 100 + 40, 10, 20))
+
+            # Handle people who are waiting and might take the stairs
+            for i, person in enumerate(self.persons):
+                if not person.riding:
+                    wait_time = current_time - person.wait_start_time
+                    if wait_time >= person.max_wtime:
+                        # Person decides to take the stairs
+                        person.treppe = True
+                        person.ak_stw = person.gw_stw  # Move the person directly to their destination
+                        self.walked += 1
+                        self.total_wtime += wait_time
+                    if not person.treppe:
+                        pygame.draw.ellipse(screen, person.color, (100 * self.anzahl_aufzug + 20 + 10*i, (self.stw - person.ak_stw - 1) * 100 - 20, 10, 20))
+
+
+            pygame.display.update()
+            clock.tick(10)
+
+        print(f"People who rode the elevators: {self.carried}")
+        print(f"People who took the stairs: {self.walked}")
+        print(f"Average waiting time: {self.total_wtime / (self.carried + self.walked)} seconds")
+
+        pygame.quit()
+
