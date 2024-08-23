@@ -3,7 +3,7 @@ import random
 import time
 import json
 from Aufzug import Aufzug
-from Person1 import Person
+from Person import Person
 
 # Load configuration from config.json
 with open('config.json', 'r') as config_file:
@@ -113,4 +113,3 @@ class Gebaeude:
         print(f"Average waiting time: {self.total_wtime / (self.carried + self.walked)} seconds")
 
         pygame.quit()
-

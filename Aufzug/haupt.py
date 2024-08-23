@@ -1,7 +1,7 @@
 import pygame
 import time
 import json
-from Gebaeude1 import Gebaeude
+from Gebaeude import Gebaeude
 
 # Initialize Pygame
 pygame.init()
@@ -38,7 +38,4 @@ while running:
     # Draw the current state of the building
     building.draw()
 
-print(f"People who rode the elevators: {building.carried}")
-print(f"People who took the stairs: {building.walked}")
-print(f"Total number of people: {building.carried + building.walked}")
 pygame.quit()

@@ -13,5 +13,5 @@ class Person:
         self.riding = False
         self.color = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
         self.wait_start_time = time.time()
-        self.max_wtime = 5
+        self.max_wtime = 10
         self.treppe = False
