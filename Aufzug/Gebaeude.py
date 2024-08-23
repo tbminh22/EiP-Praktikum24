@@ -81,7 +81,7 @@ class Gebaeude:
             for i in range(self.anzahl_aufzug):
                 pygame.draw.line(screen, (0, 0, 255), (i * 100, 0), (i * 100, 100 * self.stw))
 
-            # Draw the elevators and people
+            # Draw the elevators and people (error?)
             for i, aufzug in enumerate(self.aufzuge):
                 if aufzug.size == 'small':
                     pygame.draw.rect(screen, (150, 150, 150), (20 + 100 * i, (aufzug.ak_stw) * 100 + 20, 60, 80))
@@ -91,7 +91,7 @@ class Gebaeude:
                 for person in aufzug.persons:
                     pygame.draw.ellipse(screen, person.color, (30 + 100 * i, (aufzug.ak_stw) * 100 + 40, 10, 20))
 
-            # Handle people who are waiting and might take the stairs
+            # Handle people who are waiting and might take the stairs(error?)
             for i, person in enumerate(self.persons):
                 if not person.riding:
                     wait_time = current_time - person.wait_start_time
@@ -104,9 +104,9 @@ class Gebaeude:
                     if not person.treppe:
                         pygame.draw.ellipse(screen, person.color, (100 * self.anzahl_aufzug + 20 + 10*i, (self.stw - person.ak_stw - 1) * 100 - 20, 10, 20))
 
-
-            pygame.display.update()
             clock.tick(10)
+            pygame.display.update()
+
 
         print(f"People who rode the elevators: {self.carried}")
         print(f"People who took the stairs: {self.walked}")
