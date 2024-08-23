@@ -15,3 +15,28 @@ class Person:
         self.wait_start_time = time.time()
         self.max_wtime = 10
         self.treppe = False
+
+    def run(self, ak_stw):
+        if ak_stw == self.ak_stw:
+            self.riding = True
+            self.request_elevator = False
+        elif ak_stw != self.ak_stw:
+            self.request_elevator = True
+            while self.request_elevator:
+                self.waiting = True
+                while self.waiting:
+                    time.sleep(1)
+                    self.waittime += 1
+                    if self.waittime >= self.max_wtime:
+                        self.request_elevator = False
+                        self.treppe = True
+                        return
+                    if ak_stw == self.ak_stw:
+                        self.riding = True
+                        break
+        while self.riding:
+            if ak_stw == self.gw_stw:
+                self.riding = False
+                break
+            if ak_stw != self.gw_stw:
+                self.riding = True

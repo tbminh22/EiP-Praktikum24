@@ -44,10 +44,10 @@ class Aufzug:
                 self.target_stw = min(self.stops)
 
             if self.ak_stw < self.target_stw:
-                self.ak_stw += 0.1*self.ges  # Move incrementally for smooth animation
+                self.ak_stw += 0.015*self.ges  # Move incrementally for smooth animation
                 self.going_up = True
             elif self.ak_stw > self.target_stw:
-                self.ak_stw -= 0.1*self.ges
+                self.ak_stw -= 0.015*self.ges
                 self.going_up = False
 
             if abs(self.ak_stw - self.target_stw) < 0.1:  # Close enough to consider as reached
@@ -74,3 +74,4 @@ class Aufzug:
     def has_space(self):
         return self.free_spaces > 0
     
+
