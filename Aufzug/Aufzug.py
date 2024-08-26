@@ -2,7 +2,7 @@ import random
 import time
 
 class Aufzug:
-    def __init__(self):
+    def __init__(self, stw):
         sizes = ['big', 'small']
         self.size = random.choice(sizes)
 
@@ -17,14 +17,14 @@ class Aufzug:
             self.width = 80
             self.height = 80
 
-        self.stops = []
         self.going_up = True
         self.ak_stw = 0  # Aktuelle Stockwerk
         self.target_stw = 0  # Target floor for smooth movement
         self.persons = []  # List to store persons in the elevator
         self.free_spaces = self.max_platz  # Initialize free spaces
         self.stop_timer = 0
-
+        self.stw = stw
+        
     def add_person(self, person):
         if len(self.persons) < self.max_platz:
             self.persons.append(person)
@@ -38,44 +38,29 @@ class Aufzug:
             self.free_spaces += 1  # Increase free spaces when a person exits
 
     def run(self):
-        if self.stops:
-            if self.stop_timer > 0:
-                self.stop_timer -= 1
-                return
-            
-            if self.going_up:
-                self.target_stw = max(self.stops)
-            else:
-                self.target_stw = min(self.stops)
+        if self.stop_timer > 0:
+            self.stop_timer -= 1
+            return
 
-            if self.ak_stw < self.target_stw:
-                self.ak_stw += 0.015*self.ges  # Move incrementally for smooth animation
-                self.going_up = True
-            elif self.ak_stw > self.target_stw:
-                self.ak_stw -= 0.015*self.ges
+        if self.going_up:
+            self.ak_stw += 0.015 * self.ges
+            if self.ak_stw >= self.stw - 1:
+                self.ak_stw = self.stw - 1
                 self.going_up = False
-
-            if abs(self.ak_stw - self.target_stw) < 0.1:  # Close enough to consider as reached
-                self.ak_stw = self.target_stw
-                self.stops.remove(self.target_stw)
+                self.stop_timer = 60
+        else:
+            self.ak_stw -= 0.015 * self.ges
+            if self.ak_stw <= 0:
+                self.ak_stw = 0
+                self.going_up = True
                 self.stop_timer = 60
 
-            if self.ak_stw == 0:
-                self.going_up = True
-            elif self.ak_stw == max(self.stops, default=self.ak_stw):
-                self.going_up = False
+        if abs(self.ak_stw - round(self.ak_stw)) < 0.1:
+            self.ak_stw = round(self.ak_stw)
+            self.stop_timer = 60
 
-
-            for person in self.persons[:]:  # Iterate over a copy of the list
-                self.remove_person(person)
-
-    def add_stop(self, person):
-        if person.gw_stw not in self.stops:
-            self.stops.append(person.gw_stw)
-
-    def remove_stop(self, person):
-        if person.gw_stw in self.stops:
-            self.stops.remove(person.gw_stw)
+        for person in self.persons[:]:
+            self.remove_person(person)
 
     def has_space(self):
         return self.free_spaces > 0

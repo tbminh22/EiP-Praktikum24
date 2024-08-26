@@ -26,7 +26,7 @@ class Gebaeude:
 
     # Add elevators to the building
     def add_ele(self):
-        self.aufzuge.append(Aufzug())
+        self.aufzuge.append(Aufzug(self.stw))
 
     # Add people to the building
     def add_per(self):
@@ -39,7 +39,6 @@ class Gebaeude:
                 for aufzug in self.aufzuge:
                     if aufzug.ak_stw == person.ak_stw and aufzug.has_space():
                         aufzug.add_person(person)
-                        aufzug.add_stop(person)
                         self.carried += 1
                         break
 
