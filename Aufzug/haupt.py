@@ -17,7 +17,8 @@ num_elevators = config['num_elevators']
 building = Gebaeude(num_elevators, num_floors)
 
 # Add elevators to the building
-building.add_ele()
+for i in range(num_elevators):     
+    building.add_ele()
 
 # Main loop for the simulation
 running = True

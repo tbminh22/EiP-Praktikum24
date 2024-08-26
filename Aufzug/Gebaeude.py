@@ -26,8 +26,7 @@ class Gebaeude:
 
     # Add elevators to the building
     def add_ele(self):
-        for i in range(self.anzahl_aufzug):
-            self.aufzuge.append(Aufzug())
+        self.aufzuge.append(Aufzug())
 
     # Add people to the building
     def add_per(self):

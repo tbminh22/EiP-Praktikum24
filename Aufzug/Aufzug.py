@@ -23,6 +23,7 @@ class Aufzug:
         self.target_stw = 0  # Target floor for smooth movement
         self.persons = []  # List to store persons in the elevator
         self.free_spaces = self.max_platz  # Initialize free spaces
+        self.stop_timer = 0
 
     def add_person(self, person):
         if len(self.persons) < self.max_platz:
@@ -38,6 +39,10 @@ class Aufzug:
 
     def run(self):
         if self.stops:
+            if self.stop_timer > 0:
+                self.stop_timer -= 1
+                return
+            
             if self.going_up:
                 self.target_stw = max(self.stops)
             else:
@@ -53,6 +58,7 @@ class Aufzug:
             if abs(self.ak_stw - self.target_stw) < 0.1:  # Close enough to consider as reached
                 self.ak_stw = self.target_stw
                 self.stops.remove(self.target_stw)
+                self.stop_timer = 60
 
             if self.ak_stw == 0:
                 self.going_up = True
