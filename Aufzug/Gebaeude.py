@@ -37,13 +37,13 @@ class Gebaeude:
         for person in self.persons:
             if not person.riding:
                 for aufzug in self.aufzuge:
-                    if aufzug.ak_stw == person.ak_stw and aufzug.has_space():
-                        aufzug.add_person(person)
-                        person.wait_time = time.time() - person.wait_start_time  # Calculate wait time
-                        self.total_wtime += person.wait_time
-                        self.carried += 1
-                        print(f"Person at floor {person.ak_stw} boarded elevator.")
-                        break
+                    if aufzug.ak_stw == person.ak_stw:
+                        if aufzug.has_space():
+                            aufzug.add_person(person)
+                            person.wait_time = time.time() - person.wait_start_time  # Calculate wait time
+                            self.total_wtime += person.wait_time
+                            self.carried += 1
+                            break
 
     #Draw function
     def draw(self):
@@ -72,6 +72,9 @@ class Gebaeude:
             for aufzug in self.aufzuge:
                 aufzug.run()  # Update the elevator's position
             self.assign_people_to_elevators()  # Assign people to elevators as they move
+
+            for i in range(10):    
+                self.add_per()
 
             screen.fill((255, 255, 255))
 

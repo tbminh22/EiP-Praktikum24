@@ -45,7 +45,7 @@ class Aufzug:
         # Stop at each floor for a defined period
         if self.ak_stw in self.stops or abs(self.ak_stw - round(self.ak_stw)) < 0.01:
             self.ak_stw = round(self.ak_stw)  # Align to the floor
-            self.stop_timer = 30  # Stop for 30 frames
+            self.stop_timer = 60  # Stop for 60 frames
 
         # Remove people who need to get off
         for person in self.persons[:]:
