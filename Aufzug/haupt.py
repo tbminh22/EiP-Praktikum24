@@ -18,5 +18,5 @@ building = Gebaeude(num_elevators, num_floors)
 for i in range(num_elevators):     
     building.add_ele()
 
-    # Draw the current state of the building
+# Draw the current state of the building
 building.draw()

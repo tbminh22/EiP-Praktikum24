@@ -40,6 +40,7 @@ class Gebaeude:
                     if aufzug.ak_stw == person.ak_stw:
                         if aufzug.has_space():
                             aufzug.add_person(person)
+                            self.persons.remove(person)
                             person.wait_time = time.time() - person.wait_start_time  # Calculate wait time
                             self.total_wtime += person.wait_time
                             self.carried += 1
@@ -73,7 +74,8 @@ class Gebaeude:
                 aufzug.run()  # Update the elevator's position
             self.assign_people_to_elevators()  # Assign people to elevators as they move
 
-            for i in range(10):    
+            x = random.random()
+            if x < 0.1:
                 self.add_per()
 
             screen.fill((255, 255, 255))
@@ -92,8 +94,30 @@ class Gebaeude:
                 elif aufzug.size == 'big':
                     pygame.draw.rect(screen, (150, 150, 150), (10 + 100 * i, (aufzug.ak_stw) * 100 + 20, 80, 80))
 
-                for person in aufzug.persons:
-                    pygame.draw.ellipse(screen, person.color, (30 + 100 * i, (aufzug.ak_stw) * 100 + 40, 10, 20))
+                person_spacing = 15  # Space between people
+                if aufzug.size == 'small':
+                    person_spacing = 15  # Adjust spacing for small elevators
+                    for index, person in enumerate(aufzug.persons):
+                        person_y = (aufzug.ak_stw) * 100 + 20 + (person_spacing * index)
+                        person_rect = (20 + 100 * i, person_y, 10, 20)
+                        pygame.draw.ellipse(screen, person.color, person_rect)
+                
+                elif aufzug.size == 'big':
+                    # Determine number of columns and rows
+                    num_columns = 2
+                    person_width = 10
+                    person_height = 20
+                    person_spacing_x = 15  # Space between columns
+                    person_spacing_y = -5  # Space between rows
+        
+                    # Calculate positions in two columns
+                    for index, person in enumerate(aufzug.persons):
+                        column = index % num_columns
+                        row = index // num_columns
+                        person_x = 10 + 100 * i + column * (person_width + person_spacing_x)
+                        person_y = (aufzug.ak_stw) * 100 + 20 + row * (person_height + person_spacing_y)
+                        person_rect = (person_x, person_y, person_width, person_height)
+                        pygame.draw.ellipse(screen, person.color, person_rect)
 
             # Handle people who are waiting and might take the stairs
             for i, person in enumerate(self.persons):
@@ -107,12 +131,13 @@ class Gebaeude:
                         self.walked += 1
                         self.persons.pop(i)  # Remove the person from the list
                     if not person.treppe:
-                        pygame.draw.ellipse(screen, person.color, (100 * self.anzahl_aufzug + 20 + 10*i, (self.stw - person.ak_stw - 1) * 100 - 20, 10, 20))
+                        pygame.draw.ellipse(screen, person.color, (100 * self.anzahl_aufzug + 20 + 10*i, (person.ak_stw+1) * 100 - 20, 10, 20))
 
             clock.tick(60)
             pygame.display.update()
 
 
+        print(f"Total people: {self.carried + self.walked}")
         print(f"People who rode the elevators: {self.carried}")
         print(f"People who took the stairs: {self.walked}")
         print(f"Average waiting time: {round((self.total_wtime / (self.carried + self.walked)), 2)} seconds")

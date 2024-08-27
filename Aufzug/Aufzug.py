@@ -20,7 +20,7 @@ class Aufzug:
         self.stops = []
         self.going_up = True
         self.ak_stw = 0  # Current floor (Aktuelle Stockwerk)
-        self.stop_timer = 0  # Timer to simulate stop duration
+        self.stop_timer = 60  # Timer to simulate stop duration
         self.persons = []  # List to store persons in the elevator
         self.free_spaces = self.max_platz  # Initialize free spaces
         self.total_floors = total_floors  # Total floors in the building
@@ -48,13 +48,12 @@ class Aufzug:
             self.stop_timer = 60  # Stop for 60 frames
 
         # Remove people who need to get off
-        for person in self.persons[:]:
+        for person in self.persons:
             self.remove_person(person)
 
         # Ensure the stop is recorded if it was meant for this floor
         if self.ak_stw in self.stops:
             self.stops.remove(self.ak_stw)
-
 
     def add_person(self, person):
         self.persons.append(person)
@@ -66,10 +65,6 @@ class Aufzug:
             self.persons.remove(person)
             person.riding = False
             self.free_spaces += 1
-
-    def add_stop(self, person):
-        if person.gw_stw not in self.stops:
-            self.stops.append(person.gw_stw)
 
     def has_space(self):
         return self.free_spaces > 0
