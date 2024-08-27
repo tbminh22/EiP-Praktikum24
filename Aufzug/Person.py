@@ -15,6 +15,7 @@ class Person:
         self.wait_start_time = time.time()
         self.max_wtime = 10
         self.treppe = False
+        self.waittime = 0
 
     def run(self, ak_stw):
         if ak_stw == self.ak_stw:

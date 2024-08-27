@@ -39,7 +39,10 @@ class Gebaeude:
                 for aufzug in self.aufzuge:
                     if aufzug.ak_stw == person.ak_stw and aufzug.has_space():
                         aufzug.add_person(person)
+                        person.wait_time = time.time() - person.wait_start_time  # Calculate wait time
+                        self.total_wtime += person.wait_time
                         self.carried += 1
+                        print(f"Person at floor {person.ak_stw} boarded elevator.")
                         break
 
     #Draw function
@@ -97,8 +100,9 @@ class Gebaeude:
                         # Person decides to take the stairs
                         person.treppe = True
                         person.ak_stw = person.gw_stw  # Move the person directly to their destination
+                        self.total_wtime += person.max_wtime
                         self.walked += 1
-                        self.total_wtime += wait_time
+                        self.persons.pop(i)  # Remove the person from the list
                     if not person.treppe:
                         pygame.draw.ellipse(screen, person.color, (100 * self.anzahl_aufzug + 20 + 10*i, (self.stw - person.ak_stw - 1) * 100 - 20, 10, 20))
 
