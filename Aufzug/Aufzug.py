@@ -28,7 +28,7 @@ class Aufzug:
         self.unload_delay = 0  # Delay to simulate unloading time
         self.load_delay = 0  # Delay to simulate loading time
 
-    def run(self):
+    def run(self, people):
         if self.stop_timer > 0:
             self.stop_timer -= 1
             return
@@ -48,7 +48,11 @@ class Aufzug:
         # Stop at each floor for a defined period
         if abs(self.ak_stw - round(self.ak_stw)) < 0.01:
             self.ak_stw = round(self.ak_stw)  # Align to the floor
-            self.stop_timer = 60  # Stop for 60 frames
+
+        needs_to_stop = any(person.ak_stw == self.ak_stw for person in people if not person.riding) or any(person.gw_stw == self.ak_stw for person in self.persons)
+        
+        if needs_to_stop:
+            self.stop_timer = 60
             
         for person in self.persons[:]:
             self.remove_person(person)

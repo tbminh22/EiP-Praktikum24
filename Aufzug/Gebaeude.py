@@ -27,6 +27,8 @@ class Gebaeude:
         self.total_wtime = 0
         self.num_big_elevators = int(self.anzahl_aufzug * big_elevator_proportion)
         self.num_small_elevators = self.anzahl_aufzug - self.num_big_elevators
+        self.genervt = []
+        self.delay = 120
 
     # Add elevators to the building
     def add_ele(self):
@@ -78,7 +80,7 @@ class Gebaeude:
 
             # Update the state of the elevators
             for aufzug in self.aufzuge:
-                aufzug.run()  # Update the elevator's position
+                aufzug.run(self.persons)  # Update the elevator's position
             self.assign_people_to_elevators()  # Assign people to elevators as they move
 
             x = random.random()
@@ -131,14 +133,19 @@ class Gebaeude:
                 if not person.riding:
                     wait_time = current_time - person.wait_start_time
                     if wait_time >= person.max_wtime:
-                        # Person decides to take the stairs
-                        person.treppe = True
-                        person.ak_stw = person.gw_stw  # Move the person directly to their destination
+                        self.genervt.append(person)
+                        self.persons.remove(person)
                         self.total_wtime += person.max_wtime
                         self.walked += 1
-                        self.persons.pop(i)  # Remove the person from the list
                     if not person.treppe:
                         pygame.draw.ellipse(screen, person.color, (100 * self.anzahl_aufzug + 20 + 10*i, (person.ak_stw+1) * 100 - 20, 10, 20))
+
+            for i, person in enumerate(self.genervt):
+                if person.disappear_time < self.delay:    
+                    person.disappear_time += 1
+                    pygame.draw.ellipse(screen, (255,0,0), (100 * self.anzahl_aufzug + 20 + 10*i, (person.ak_stw+1) * 100 - 20, 10, 20))
+                else:
+                    self.genervt.remove(person)
 
             clock.tick(60)
             pygame.display.update()
