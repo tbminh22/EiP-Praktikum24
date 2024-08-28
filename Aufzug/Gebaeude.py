@@ -10,6 +10,8 @@ with open('config.json', 'r') as config_file:
     config = json.load(config_file)
 
 runtime = config['runtime']
+big_elevator_proportion = config['big_elevator_proportion']
+
 
 class Gebaeude:
     def __init__(self, anzahl_aufzug, stw):
@@ -23,10 +25,15 @@ class Gebaeude:
         self.carried = 0
         self.walked = 0
         self.total_wtime = 0
+        self.num_big_elevators = int(self.anzahl_aufzug * big_elevator_proportion)
+        self.num_small_elevators = self.anzahl_aufzug - self.num_big_elevators
 
     # Add elevators to the building
     def add_ele(self):
-        self.aufzuge.append(Aufzug(self.stw))
+        for _ in range(self.num_big_elevators):
+            self.aufzuge.append(Aufzug(self.stw, size='big'))
+        for _ in range(self.num_small_elevators):
+            self.aufzuge.append(Aufzug(self.stw, size='small'))
 
     # Add people to the building
     def add_per(self):

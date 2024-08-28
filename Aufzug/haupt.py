@@ -1,5 +1,3 @@
-import pygame
-import time
 import json
 from Gebaeude import Gebaeude
 
@@ -14,9 +12,8 @@ num_elevators = config['num_elevators']
 # Create a building with a given number of floors and elevators
 building = Gebaeude(num_elevators, num_floors)
 
-# Add elevators to the building
-for i in range(num_elevators):     
-    building.add_ele()
+# Add elevators to the building   
+building.add_ele()
 
 # Draw the current state of the building
 building.draw()
