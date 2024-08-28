@@ -12,7 +12,7 @@ num_elevators = config['num_elevators']
 # Create a building with a given number of floors and elevators
 building = Gebaeude(num_elevators, num_floors)
 
-# Add elevators to the building   
+# Add elevators to the building 
 building.add_ele()
 
 # Draw the current state of the building
