@@ -1,6 +1,6 @@
 {
     "num_floors": 5,
     "num_elevators": 7,
-    "runtime": 120,
+    "runtime": 60,
     "big_elevator_proportion": 0.4
 }

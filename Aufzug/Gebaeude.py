@@ -28,7 +28,7 @@ class Gebaeude:
         self.num_big_elevators = int(self.anzahl_aufzug * big_elevator_proportion)
         self.num_small_elevators = self.anzahl_aufzug - self.num_big_elevators
         self.genervt = []
-        self.delay = 120
+        self.delay = 60
 
     # Add elevators to the building
     def add_ele(self):
